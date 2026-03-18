@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 10 10 11;
+    --surface: 17 17 19;
+    --surface2: 26 26 30;
+    --surface3: 34 34 40;
+    --border: 42 42 50;
+    --border2: 58 58 68;
+    --text: 240 240 244;
+    --text2: 160 160 176;
+    --text3: 96 96 112;
+    --accent: 232 255 71;
+    --green: 34 211 160;
+    --red: 255 77 109;
+    --orange: 255 154 60;
+    --blue: 77 159 255;
+  }
+  body {
+    @apply bg-[rgb(var(--bg))] text-[rgb(var(--text))];
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+.animate-slide-up { animation: slideUp 0.35s ease forwards; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--border2)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--text3)); }
